@@ -55,9 +55,9 @@ jobs:
           bundle=build/ios/iphoneos/Runner.app
           test "$(plutil -extract CFBundleIdentifier raw "$bundle/Info.plist")" = com.paperpatch.play.paperPals
           test "$(plutil -extract DTPlatformName raw "$bundle/Info.plist")" = iphoneos
-          lipo -verify_arch arm64 "$bundle/Runner"
-          lipo -verify_arch arm64 "$bundle/Frameworks/App.framework/App"
-          lipo -verify_arch arm64 "$bundle/Frameworks/Flutter.framework/Flutter"
+          lipo "$bundle/Runner" -verify_arch arm64
+          lipo "$bundle/Frameworks/App.framework/App" -verify_arch arm64
+          lipo "$bundle/Frameworks/Flutter.framework/Flutter" -verify_arch arm64
           test -f "$bundle/Frameworks/App.framework/flutter_assets/AssetManifest.bin"
           version="$(plutil -extract CFBundleShortVersionString raw "$bundle/Info.plist")"
           build="$(plutil -extract CFBundleVersion raw "$bundle/Info.plist")"
